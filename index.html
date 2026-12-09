@@ -24,7 +24,7 @@ body,button{font-family:'Paperlogy','Malgun Gothic',sans-serif;font-weight:400}
 .surface-annotation svg{width:100%;height:100%;overflow:visible;position:absolute;inset:0}
 .surface-annotation line{stroke:#28455d;stroke-width:1.5;stroke-dasharray:3 3}
 .surface-pin{position:absolute;transform:translate(-50%,-50%);border:1px solid #c2d5e1;background:rgba(255,255,255,.95);box-shadow:0 2px 8px #1829381c;border-radius:9px;padding:7px 10px;font-size:13px;color:#244259;font-weight:600;white-space:nowrap;pointer-events:auto;cursor:pointer}
-.surface-pin:hover{border-color:#167ea7}.surface-pin small{display:block;font-size:10px;color:#6d8295;font-weight:400;margin-top:2px}
+.surface-pin:hover{border-color:#167ea7}.single-surface-pin{pointer-events:none;z-index:5;min-width:80px;text-align:center;background:#fffffffa;border-color:#7da2bc}.surface-pin small{display:block;font-size:10px;color:#6d8295;font-weight:400;margin-top:2px}
 .surface-guide{position:absolute;top:104px;left:24px;font-size:12px;color:#244a62;background:#f0f8fbe6;border-radius:8px;padding:8px 10px;display:none;z-index:3}
 .surface-guide.active{display:block}
 @media(max-width:800px){.surface-pin{font-size:11px;padding:5px}}
@@ -33,7 +33,7 @@ body,button{font-family:'Paperlogy','Malgun Gothic',sans-serif;font-weight:400}
 .opacity-settings label{font-weight:600;white-space:nowrap}.opacity-settings input{width:155px;accent-color:#1686b5;cursor:pointer}.opacity-settings output{font-variant-numeric:tabular-nums;min-width:37px;font-weight:600}
 @media(max-width:800px){.opacity-settings{left:12px;bottom:108px;padding:7px 10px;font-size:11px}.opacity-settings input{width:100px}}
 .cloud-admin{border:1px solid #cbdde9;background:#f5faff;padding:12px;border-radius:10px;margin-bottom:12px}.cloud-heading{font-weight:800;color:#195b7a}.cloud-login input{margin-top:7px}.quick-pick{margin:15px 0;padding:13px;border:1px solid #cbdde9;background:#f1f7fb;border-radius:11px}.quick-pick label{display:block;color:#36566d;font-size:13px;margin-bottom:8px}.quick-pick select{width:100%;padding:10px;border:1px solid #b7d1e3;border-radius:8px;color:#203c51;background:white;font-size:15px;font-family:inherit}.quick-pick small{display:block;margin-top:7px;color:#607b8d;font-size:12px;line-height:1.5}.admin-link{color:#174a70;background:#e4f3ff;text-decoration:none;border:1px solid #aacce3;padding:7px 12px;border-radius:8px;font-weight:700}.admin-manager{border:2px solid #90bddb;border-radius:12px;padding:14px;margin-bottom:18px;background:#f0f8ff}.admin-manager[hidden],#adminControls[hidden],#adminGate[hidden]{display:none!important}.admin-manager h3{margin:0 0 7px}.admin-manager input,.admin-manager select{display:block;box-sizing:border-box;width:100%;padding:9px;margin:7px 0 12px;border:1px solid #adc5d8;border-radius:7px}.admin-manager .btn{margin:4px 4px 6px 0}.admin-muted{font-size:12px;line-height:1.65;color:#536d82}.admin-mapping-row{padding:5px 2px;border-bottom:1px solid #d8e5ed;cursor:pointer;font-size:12px;overflow-wrap:anywhere}.admin-mapping-row:hover{background:#dfecf8}#adminTable{max-height:205px;overflow:auto;margin-top:8px}#selectedObjectName{overflow-wrap:anywhere}
-</style><script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.1/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.1/examples/jsm/"}}</script></head><body><header class="top"><div class="brand">🦷 Dental <em>Anatomy</em> Lab <span class="version">V38 · 32개 FDI 고정 매칭 65:35</span></div><div class="tiny">영구치열 · 인터랙티브 3D 학습　 <a href="admin.html" class="admin-link">관리자</a></div></header><main class="layout"><section class="viewer" id="viewer"><div class="vtop"><div class="eyebrow">INTERACTIVE DENTAL ATLAS</div><div class="vtitle" id="sceneTitle">전체 영구치열</div><div class="hint">드래그: 자유 회전 · 휠: 확대/축소 · 치아 클릭: 상세보기</div></div><div class="surface-annotation" id="surfaceAnnotation"><svg id="surfaceLines"></svg><div id="surfacePins"></div></div><div class="surface-guide" id="surfaceGuide">치아를 자유롭게 360° 회전하고, 면 이름을 클릭하면 설명이 나와요.</div><div class="status" id="status">전체 32개 표면 학습 모델 준비 중…</div><div class="opacity-settings" id="opacitySettings"><label for="opacitySlider">치아 투명도</label><input id="opacitySlider" type="range" min="0" max="90" step="5" value="0" aria-label="치아 투명도"><output for="opacitySlider" id="opacityLabel">0%</output></div><div class="toolbar"><button class="btn primary" id="allBtn">↶ 전체 치열 보기</button><button class="btn" id="focusBtn">◎ 선택 치아만 보기</button><button class="btn" id="resetBtn">⟲ 보기 초기화</button></div></section><aside class="side"><section class="admin-manager" id="adminManager" hidden>
+</style><script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.1/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.1/examples/jsm/"}}</script></head><body><header class="top"><div class="brand">🦷 Dental <em>Anatomy</em> Lab <span class="version">V39 · 표면 클릭 학습 65:35</span></div><div class="tiny">영구치열 · 인터랙티브 3D 학습　 <a href="admin.html" class="admin-link">관리자</a></div></header><main class="layout"><section class="viewer" id="viewer"><div class="vtop"><div class="eyebrow">INTERACTIVE DENTAL ATLAS</div><div class="vtitle" id="sceneTitle">전체 영구치열</div><div class="hint">드래그: 자유 회전 · 휠: 확대/축소 · 치아 클릭: 상세보기</div></div><div class="surface-annotation" id="surfaceAnnotation"><svg id="surfaceLines"></svg><div id="surfacePins"></div></div><div class="surface-guide" id="surfaceGuide">원하는 색상 면을 클릭하면 그 면의 이름과 설명이 나타납니다.</div><div class="status" id="status">전체 32개 표면 학습 모델 준비 중…</div><div class="opacity-settings" id="opacitySettings"><label for="opacitySlider">치아 투명도</label><input id="opacitySlider" type="range" min="0" max="90" step="5" value="0" aria-label="치아 투명도"><output for="opacitySlider" id="opacityLabel">0%</output></div><div class="toolbar"><button class="btn primary" id="allBtn">↶ 전체 치열 보기</button><button class="btn" id="focusBtn">◎ 선택 치아만 보기</button><button class="btn" id="resetBtn">⟲ 보기 초기화</button></div></section><aside class="side"><section class="admin-manager" id="adminManager" hidden>
 <h3>치아 번호 관리자</h3><p class="admin-muted">전체 치열에서 치아를 클릭하거나 아래 원본 객체 목록에서 선택하세요. 번호 저장 후 메인 화면에서도 적용됩니다.</p>
 <div id="adminGate"><label for="adminPin">관리자 비밀번호</label><input type="password" id="adminPin" placeholder="비밀번호 입력" autocomplete="off"/><button type="button" id="unlockAdmin" class="btn primary">관리자 화면 열기</button><p id="adminGateStatus" class="admin-muted"></p></div>
 <div id="adminControls" hidden><label for="adminObjectSelect">원본 치아 객체</label><select id="adminObjectSelect"><option value="">객체를 선택하세요</option></select><label for="adminFdiSelect">지정할 FDI 번호</label><select id="adminFdiSelect"><option value="">미지정</option></select><button type="button" class="btn primary" id="adminSave">선택한 치아 번호 저장</button><button type="button" class="btn" id="adminExport">공용 설정 JSON 다운로드</button><p id="adminStatus" class="admin-muted">개별 선택은 이 브라우저에 즉시 저장됩니다.</p><p class="admin-muted">모든 컴퓨터에 적용하려면 다운로드한 <code>teeth_config.json</code>을 GitHub 저장소 최상위에 업로드하세요.</p><div id="adminTable"></div></div>
@@ -150,7 +150,7 @@ for(const number of annotatedTeeth){
   annotatedReady[number]=false;
   annotatedFailed[number]=false;
   surfaceAnchors[number]=[];
-  const upper=number[0]==='2', anterior=Number(number[1])<=3;
+  const upper=number[0]==='1'||number[0]==='2', anterior=Number(number[1])<=3;
   surfaceNamesByTooth[number]={
     'labial':['순면','Labial surface','입술 방향을 향하는 치관의 바깥쪽 면입니다.'],
     'buccal':[anterior?'순면':'협면',anterior?'Labial surface':'Buccal surface',anterior?'입술 방향의 치관 바깥쪽 면입니다.':'볼 방향을 향하는 치관의 바깥쪽 면입니다.'],
@@ -232,46 +232,68 @@ function activateAnnotated(number){
  activeTooth=number;model.visible=false;annotatedModels[number].visible=true;
  trackballControls.enabled=true;controls=trackballControls;
  frame(annotatedModels[number]);
+ clearSelectedSurface();
  el('surfaceAnnotation').classList.add('active');el('surfaceGuide').classList.add('active');
- el('surfaceGuide').textContent=number+'번 · 드래그로 자유롭게 360° 회전하고 표면 이름을 클릭해 보세요.';
- buildSurfacePins(number);status.textContent=number+'번 표면 학습 · 360° 회전 가능';
+ el('surfaceGuide').textContent=number+'번 · 색상으로 표시된 치아 표면을 직접 클릭해 보세요.';
+ el('surfaceInfo').textContent='치아의 색상 면을 클릭하면 해당 면의 이름과 설명이 표시됩니다.';
+ status.textContent=number+'번 표면 학습 · 색상 면을 클릭하세요';
 }
 function disableAnnotated(){
- pendingTooth=null;activeTooth=null;
+ clearSelectedSurface();pendingTooth=null;activeTooth=null;
  for(const obj of Object.values(annotatedModels))if(obj)obj.visible=false;
  if(model)model.visible=true;
  trackballControls.enabled=true;controls=trackballControls;
  el('surfaceAnnotation').classList.remove('active');el('surfaceGuide').classList.remove('active');
 }
-function buildSurfacePins(number){
- const pins=el('surfacePins');pins.replaceChildren();el('surfaceLines').replaceChildren();
- const shownKeys=new Set();
- for(const record of surfaceAnchors[number]){
-  const labelKey=record.info[1];
-  if(shownKeys.has(labelKey))continue;
-  shownKeys.add(labelKey);
-  const btn=document.createElement('button');btn.className='surface-pin';btn.type='button';
-  const dot=document.createElement('span');dot.style.cssText='display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;background:#'+record.mat.color.getHexString(THREE.SRGBColorSpace);
-  btn.append(dot,document.createTextNode(record.info[0]));const sub=document.createElement('small');sub.textContent=record.info[1];btn.append(sub);
-  btn.onclick=()=>{el('surfaceInfo').textContent=record.info[0]+' · '+record.info[2]};
-  pins.appendChild(btn);record.pin=btn;
-  const line=document.createElementNS('http://www.w3.org/2000/svg','line');el('surfaceLines').appendChild(line);record.line=line;
+// Only one label is created when the user clicks an annotated material surface.
+// Avoid always-on screen-wide pins obscuring tooth anatomy.
+let selectedSurface=null;
+function clearSelectedSurface(){
+ selectedSurface=null;
+ el('surfacePins').replaceChildren();
+ el('surfaceLines').replaceChildren();
+}
+function handleAnnotatedSurfaceClick(){
+ const root=annotatedModels[activeTooth];
+ if(!root||!root.visible)return;
+ const hits=raycaster.intersectObject(root,true);
+ for(const hit of hits){
+  if(!hit.object.isMesh)continue;
+  const material=Array.isArray(hit.object.material)
+    ?hit.object.material[hit.face?.materialIndex??0]
+    :hit.object.material;
+  const key=materialSurfaceKey(material?.name);
+  const info=surfaceNamesByTooth[activeTooth]?.[key];
+  if(!info)continue; // Hit base/root: search for a meaningful surface behind it.
+  clearSelectedSurface();
+  const pin=document.createElement('div');
+  pin.className='surface-pin single-surface-pin';
+  pin.setAttribute('role','status');
+  const dot=document.createElement('span');
+  dot.style.cssText='display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;background:#'+material.color.getHexString(THREE.SRGBColorSpace);
+  pin.append(dot,document.createTextNode(info[0]));
+  const subtitle=document.createElement('small');subtitle.textContent=info[1];pin.append(subtitle);
+  el('surfacePins').appendChild(pin);
+  const localPoint=hit.object.worldToLocal(hit.point.clone());
+  selectedSurface={mesh:hit.object,localPoint,pin};
+  el('surfaceInfo').textContent=info[0]+' ('+info[1]+') · '+info[2];
+  status.textContent=activeTooth+'번 · '+info[0]+' 선택됨';
+  updateSurfacePins();
+  return;
  }
+ clearSelectedSurface();
+ el('surfaceInfo').textContent='색상으로 구분된 치아 표면을 클릭해 주세요.';
+ status.textContent=activeTooth+'번 · 선택 가능한 표면을 클릭하세요';
 }
 function updateSurfacePins(){
- if(!activeTooth||!annotatedModels[activeTooth]?.visible||!el('surfaceAnnotation').classList.contains('active'))return;
- const records=surfaceAnchors[activeTooth].filter(r=>r.pin&&r.line),w=viewer.clientWidth,h=viewer.clientHeight;
- records.forEach((record,i)=>{
-  const m=record.mesh,g=m.geometry,attr=g.attributes.position,idx=g.index;if(!attr)return;
-  const start=record.group?.start||0,end=record.group?(start+record.group.count):(idx?idx.count:attr.count);
-  const sample=Math.max(1,Math.floor((end-start)/180));let sum=new THREE.Vector3(),n=0;
-  for(let j=start;j<end;j+=sample){const k=idx?idx.getX(j):j;sum.add(new THREE.Vector3().fromBufferAttribute(attr,k));n++}
-  if(!n)return;sum.multiplyScalar(1/n).applyMatrix4(m.matrixWorld).project(camera);
-  const x=(sum.x+1)*w/2,y=(-sum.y+1)*h/2,dx=(i%2===0?-1:1)*Math.min(175,w*.22),dy=(i-(records.length-1)/2)*36;
-  const lx=Math.max(70,Math.min(w-70,x+dx)),ly=Math.max(145,Math.min(h-110,y+dy));
-  record.pin.style.left=lx+'px';record.pin.style.top=ly+'px';record.pin.style.display=(sum.z>1||sum.z< -1)?'none':'';
-  record.line.setAttribute('x1',x);record.line.setAttribute('y1',y);record.line.setAttribute('x2',lx);record.line.setAttribute('y2',ly);
- });
+ if(!selectedSurface||!activeTooth||!annotatedModels[activeTooth]?.visible)return;
+ const {mesh,localPoint,pin}=selectedSurface;
+ const worldPoint=mesh.localToWorld(localPoint.clone());
+ const point=worldPoint.project(camera),w=viewer.clientWidth,h=viewer.clientHeight;
+ if(point.z < -1||point.z > 1){pin.style.display='none';return;}
+ pin.style.display='';
+ pin.style.left=Math.max(80,Math.min(w-80,(point.x+1)*w/2))+'px';
+ pin.style.top=Math.max(65,Math.min(h-100,(-point.y+1)*h/2-34))+'px';
 }
 function showAll(){disableAnnotated();isolated=false;roots.forEach(r=>r.visible=true);clearHighlight();selected=null;el('quickFDI').value='';status.textContent='전체 치열 보기 · 드래그로 360° 자유 회전 가능';el('sceneTitle').textContent='전체 영구치열';el('toothLabel').textContent='3D TOOTH EXPLORER';el('toothName').textContent='치아를 선택해 보세요';el('toothEnglish').textContent='Select a tooth to explore';el('fdiNumber').textContent='—';el('universalNumber').textContent='—';el('description').textContent='왼쪽의 3D 치열에서 치아를 클릭하면 상세 학습을 시작할 수 있습니다.';el('jaw').textContent='—';el('deepSection').style.display='none';el('tabs').replaceChildren();el('surfaceInfo').textContent='치아를 선택하면 표면 용어를 학습할 수 있습니다.';el('selectedObjectName').textContent='—';if(model)frame(model)}function showIsolated(){if(!selected){status.textContent='먼저 치아 하나를 클릭해 주세요.';return}isolated=true;roots.forEach(r=>r.visible=r===selected);clearHighlight();if(annotatedTeeth.includes(describe(selected).fdi)){activateAnnotated(describe(selected).fdi)}else{disableAnnotated();frame(selected);status.textContent='치아별 표면 모델이 준비되지 않았습니다.'}}el('allBtn').onclick=showAll;el('focusBtn').onclick=showIsolated;el('resetBtn').onclick=()=>{if(activeTooth&&annotatedModels[activeTooth]?.visible)frame(annotatedModels[activeTooth]);else if(selected&&isolated)frame(selected);else if(model)frame(model)};el('copyObjectNameBtn').onclick=()=>{const name=selected?.name||'';if(!name){status.textContent='먼저 치아를 하나 선택해 주세요.';return;}navigator.clipboard?.writeText(name);status.textContent='원본 객체명 복사: '+name;};el('exportMappingBtn').onclick=()=>exportCurrentMappingCSV();
 const quickFDI=el('quickFDI');
@@ -290,7 +312,7 @@ quickFDI.addEventListener('change',()=>{
  setSelected(target);
  status.textContent='FDI '+code+' 선택됨 · 「선택 치아만 보기」를 눌러주세요.';
 });
-const raycaster=new THREE.Raycaster(),pointer=new THREE.Vector2();let down=null;renderer.domElement.addEventListener('pointerdown',e=>{down=[e.clientX,e.clientY]});renderer.domElement.addEventListener('pointerup',e=>{if(!down||Math.hypot(e.clientX-down[0],e.clientY-down[1])>6)return;const rect=renderer.domElement.getBoundingClientRect();pointer.set((e.clientX-rect.left)/rect.width*2-1,-(e.clientY-rect.top)/rect.height*2+1);raycaster.setFromCamera(pointer,camera);const hits=raycaster.intersectObject(model,true).filter(h=>h.object.isMesh&&h.object.visible);
+const raycaster=new THREE.Raycaster(),pointer=new THREE.Vector2();let down=null;renderer.domElement.addEventListener('pointerdown',e=>{down=[e.clientX,e.clientY]});renderer.domElement.addEventListener('pointerup',e=>{if(!down||Math.hypot(e.clientX-down[0],e.clientY-down[1])>6)return;const rect=renderer.domElement.getBoundingClientRect();pointer.set((e.clientX-rect.left)/rect.width*2-1,-(e.clientY-rect.top)/rect.height*2+1);raycaster.setFromCamera(pointer,camera);if(activeTooth){handleAnnotatedSurfaceClick();down=null;return;}const hits=raycaster.intersectObject(model,true).filter(h=>h.object.isMesh&&h.object.visible);
 let chosen=null;
 for(const hit of hits){
  let r=rootName(hit.object);
