@@ -52,12 +52,13 @@ try{const r=await fetch('./teeth_config.json',{cache:'no-store'});if(r.ok){const
 try{const x=JSON.parse(localStorage.getItem(localConfigKey)||'{}');if(x&&typeof x==='object')localMapping=x;}catch(e){}
 const normalizedName=n=>(n||'').replace(/[\[\]\.:/]/g,'_').replace(/\s/g,'_');
 function findConfig(map,n){return map[n]??map[normalizedName(n)];}
-function getMappedFDI(name,defaultFDI){return (findConfig(localMapping,name)??findConfig(deployedMapping,name)??defaultFDI??'');}
+function getMappedFDI(name,defaultFDI){return (verifiedFDIByMesh[name]??verifiedFDIByMeshSanitized[name]??defaultFDI??findConfig(deployedMapping,name)??'');}
 function applyMappingToRoots(){for(const r of roots){r.userData.fdi=getMappedFDI(r.name,r.userData.defaultFDI)}}
-function mappingJson(){const result={};for(const r of roots){result[r.name]=r.userData.fdi||'';}return {version:40,meshFDI:result}}
+function mappingJson(){const result={};for(const r of roots){result[r.name]=r.userData.fdi||'';}return {version:41,meshFDI:result}}
 function downloadMapping(){const a=document.createElement('a');const data=new Blob([JSON.stringify(mappingJson(),null,2)],{type:'application/json'});a.href=URL.createObjectURL(data);a.download='teeth_config.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1200)}
 function saveAdminMapping(name,fdi){
  const r=roots.find(v=>v.name===name);if(!r)return '치아 객체를 찾지 못했습니다.';
+ if(verifiedFDIByMesh[name]||verifiedFDIByMeshSanitized[name])return '이 치아의 FDI 번호는 검증 CSV 기준으로 고정되어 있습니다. 번호 변경은 FDI_mesh_mapping.csv를 수정한 후 배포 파일을 갱신해야 합니다.';
  if(fdi){const clash=roots.find(v=>v!==r&&v.userData.fdi===fdi);if(clash){const previous=r.userData.fdi||'';localMapping[clash.name]=previous;clash.userData.fdi=previous;}}
  localMapping[r.name]=fdi;r.userData.fdi=fdi;
  localStorage.setItem(localConfigKey,JSON.stringify(localMapping));
@@ -392,7 +393,7 @@ if(numbered!==32||accounted.size!==32){
  status.textContent='치아 번호 매칭 확인 필요: '+numbered+'/32';
 }
 applyGlobalTransparency();refreshAdminMapping();const box=boxOf(model);box.getCenter(baseCenter);baseSize=box.getSize(new THREE.Vector3()).length();camera.position.copy(baseCenter).add(new THREE.Vector3(baseSize*.7,baseSize*.45,baseSize*.95));frame(model);annotatedTeeth.forEach(loadAnnotatedTooth);
-status.textContent=`전체 치열 · FDI 번호 ${numbered}/32개 인식 · V40`;  
+status.textContent=`전체 치열 · FDI 번호 ${numbered}/32개 인식 · V41`;  
 },undefined,e=>{status.textContent='모델 로딩 실패: 로컬 서버 실행 여부 및 인터넷 연결을 확인하세요.';console.error(e)});
 function resize(){const w=viewer.clientWidth,h=viewer.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();trackballControls.handleResize()}new ResizeObserver(resize).observe(viewer);resize();function animate(){requestAnimationFrame(animate);controls.update();updateSurfacePins();renderer.render(scene,camera)}animate();
 </script></body></html>
